@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = "ai_unit1_quiz53_v1";
   // Google Apps Script 웹 앱 배포 후 발급된 URL(.../exec)을 아래에 입력하세요.
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/library/d/10yh2Cg5XhS-mqPONcrdSkSpoElv4R08RBXFhG86PwqkseNqMtqz5JTDq/1";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLmshxP-Sq88Y8b2LB9Psms49NxHyC8nzTjG-AJJmZNKdJe2tvm-aPmYtnkwL0E3E/exec";
 
   const QUESTIONS = [
     // 1. O, X 표기
