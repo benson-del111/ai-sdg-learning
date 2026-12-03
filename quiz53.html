@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I. 인공지능의 이해 단원 정리 퀴즈 (p. 53) | 자동 채점</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge-offline">오프라인 자동 채점</span>
+        <div class="brand-text">
+          <p class="unit-label">I. 인공지능의 이해 &gt; 단원 정리 (교과서 p. 53)</p>
+          <h1>인공지능의 이해 단원 정리 퀴즈</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">IV-1 학습 사이트로 이동</a>
+        <button type="button" class="btn btn-secondary" id="btn-quiz-print">결과 인쇄</button>
+        <button type="button" class="btn btn-ghost" id="btn-quiz-reset">다시 풀기</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 점수 요약 배너 -->
+    <section class="score-banner" id="score-banner" aria-live="polite">
+      <div>
+        <span class="pill">자동 채점 리포트</span>
+        <h2 id="score-headline">학번·이름을 입력하고 문제를 푼 뒤 [제출하기]를 눌러 주세요.</h2>
+        <p class="muted" id="score-sub">교과서 53쪽 단원 정리 12문항 + 지속 가능 발전 프로젝트 연계 2문항이 포함되어 있습니다.</p>
+        <p class="submit-status" id="submit-status" hidden></p>
+      </div>
+      <div class="score-circle">
+        <span class="score-num" id="score-value">-</span>
+        <span class="score-label" id="score-detail">채점 전</span>
+      </div>
+    </section>
+
+    <!-- 학생 정보 입력 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>학생 정보 입력</h3>
+        <span class="pill">필수 입력</span>
+      </div>
+      <div class="form-grid">
+        <label class="form-field">
+          <span>학번</span>
+          <input type="text" id="student-id" placeholder="예: 10315" autocomplete="off" />
+        </label>
+        <label class="form-field">
+          <span>이름</span>
+          <input type="text" id="student-name" placeholder="예: 김민수" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <!-- 1. O, X 표기 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>1. O, X 표기</h3>
+        <span class="pill">1~2번 · 옳으면 O, 옳지 않으면 X</span>
+      </div>
+      <div id="sec-ox" class="quiz-list"></div>
+    </section>
+
+    <!-- 2. 단어 고르기 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>2. 단어 고르기</h3>
+        <span class="pill">3~4번 · 괄호 안 알맞은 단어 선택</span>
+      </div>
+      <div id="sec-word" class="quiz-list"></div>
+    </section>
+
+    <!-- 3. 빈칸 채우기 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>3. 빈칸 채우기</h3>
+        <span class="pill">5~8번 · 알맞은 용어 입력</span>
+      </div>
+      <div id="sec-blank" class="quiz-list"></div>
+    </section>
+
+    <!-- 4. 선 긋기 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>4. 선 긋기 (짝짓기)</h3>
+        <span class="pill">9~12번 · 관련 있는 개념 연결</span>
+      </div>
+      <div id="sec-match" class="quiz-list"></div>
+    </section>
+
+    <!-- 보너스: 이 사이트(지속 가능 발전 프로젝트) 연계 퀴즈 -->
+    <section class="card">
+      <div class="card-header">
+        <h3>보너스. 이 사이트(지속 가능 발전 · 펭귄 프로젝트) 연계 퀴즈</h3>
+        <span class="pill">13~14번 · 개념 적용</span>
+      </div>
+      <div id="sec-link" class="quiz-list"></div>
+    </section>
+
+    <!-- 채점 버튼 바 -->
+    <div class="grade-action-bar">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-grade">제출하기 (자동 채점)</button>
+      <button type="button" class="btn btn-secondary btn-lg" id="btn-retry-wrong" hidden>오답만 다시 풀기</button>
+    </div>
+
+    <!-- 5. 역량 Check! -->
+    <section class="card">
+      <div class="card-header">
+        <h3>5. 역량 Check!</h3>
+        <span class="pill">p. 53 자기 점검</span>
+      </div>
+      <p class="muted">「인공지능의 이해」 단원에서 길러진 역량에 체크해 보세요.</p>
+      <div id="competency-grid" class="competency-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>고등학교 『인공지능 기초』(씨마스) I. 인공지능의 이해 단원 정리 (p. 53) 오프라인 자동 채점 퀴즈</p>
+  </footer>
+
+  <script src="quiz53.js"></script>
+</body>
+</html>
