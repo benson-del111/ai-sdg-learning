@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지속 가능 발전 문제 해결 | AI 프로젝트 학습 사이트</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge-offline" title="외부 인터넷 연결 없이 브라우저에서 바로 동작합니다">오프라인 지원</span>
+        <div class="brand-text">
+          <p class="unit-label">IV. 인공지능 프로젝트 &gt; 1. 지속 가능 발전 문제 해결 (pp. 170–189)</p>
+          <h1>지속 가능 발전과 인공지능 프로젝트</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-box" aria-label="전체 학습 진도">
+          <span class="progress-text">학습 진도 <strong id="progress-percent">0%</strong></span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <a href="quiz53.html" class="btn btn-secondary">단원정리 퀴즈 (p.53)</a>
+        <button type="button" class="btn btn-secondary" id="btn-print">학습 리포트 인쇄</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset">기록 초기화</button>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="단원 학습 단계">
+      <button type="button" class="tab-btn active" data-tab="intro">
+        <span class="tab-step">도입</span>
+        <span class="tab-title">단원 열기 · 학습 계획</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit1">
+        <span class="tab-step">1-1</span>
+        <span class="tab-title">AI와 지속가능발전목표</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit2">
+        <span class="tab-step">1-2</span>
+        <span class="tab-title">펭귄 종 분류 프로젝트</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="summary">
+        <span class="tab-step">정리</span>
+        <span class="tab-title">프로젝트 정리 · 평가</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. 도입 ==================== -->
+    <section id="tab-intro" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill">단원 도입 · p. 170</span>
+          <h2>인공지능 기술은 지속 가능한 발전에 어떻게 활용되고 있을까?</h2>
+          <p>
+            유엔 위성센터(UNOSAT)와 엔비디아(Nvidia)의 협력처럼, 인공지능은 위성 영상을 분석해 홍수·산불 등 자연재해 피해를 빠르게 파악하고 구호 활동을 돕습니다.
+            이 사이트에서는 <strong>지속가능발전목표(SDGs)</strong>를 이해하고, 실제 <strong>남극 펭귄 데이터</strong>를 활용해 인공지능 문제 해결 전 과정을 직접 체험합니다.
+          </p>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>1-1. 개념과 문제 발견</strong>
+              <span>SDGs·K-SDGs 이해 및 AI 해결 문제 정의</span>
+            </div>
+            <div class="highlight-item">
+              <strong>1-2. 6단계 AI 실습</strong>
+              <span>데이터 전처리·시각화·k-NN·로지스틱 회귀</span>
+            </div>
+            <div class="highlight-item">
+              <strong>프로젝트 정리</strong>
+              <span>표준화 성능 비교 · 모둠 성찰 리포트</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 260 220" class="earth-svg">
+            <defs>
+              <linearGradient id="earthGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="110" r="76" fill="url(#earthGrad)" opacity="0.18" />
+            <circle cx="130" cy="110" r="58" fill="url(#earthGrad)" />
+            <path d="M98 92 Q115 76 134 86 T166 98 Q154 118 136 115 T102 124 Z" fill="#ecfdf5" opacity="0.88" />
+            <path d="M122 132 Q142 126 156 142 Q140 158 118 150 Z" fill="#ecfdf5" opacity="0.85" />
+            <ellipse cx="130" cy="110" rx="98" ry="30" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 5" transform="rotate(-18 130 110)" />
+            <circle cx="212" cy="82" r="8" fill="#f59e0b" />
+            <circle cx="48" cy="138" r="6" fill="#0284c7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>학습 계획 세우기</h3>
+          <span class="status-tag" id="status-intro">작성 전</span>
+        </div>
+        <p class="muted">단원을 시작하기 전에 나의 생각과 학습 목표를 정리해 보세요. (자동으로 브라우저에 저장됩니다)</p>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>1. 주변에서 인공지능으로 해결하고 싶은 환경·사회 문제는 무엇인가요?</span>
+            <textarea id="intro-q1" rows="3" placeholder="예: 학교 주변 쓰레기 분리배출 문제를 AI 이미지 분류로 해결하고 싶다."></textarea>
+          </label>
+          <label class="form-field">
+            <span>2. 이번 단원에서 꼭 이루고 싶은 나의 학습 목표를 적어 보세요.</span>
+            <textarea id="intro-q2" rows="3" placeholder="예: 데이터 전처리와 모델 성능 평가 방법을 직접 코드와 실습으로 익히겠다."></textarea>
+          </label>
+        </div>
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-primary" data-next-tab="unit1">1-1 단원 학습 시작하기 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 1-1 AI와 지속가능발전목표 ==================== -->
+    <section id="tab-unit1" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>01. 지속가능발전목표(SDGs)와 K-SDGs</h3>
+          <span class="pill">pp. 171–173</span>
+        </div>
+        <p>
+          <strong>지속가능발전목표(SDGs)</strong>는 인류와 지구의 지속 가능한 발전을 위해 유엔(UN)이 채택한 2030년까지의 국제 공동 목표입니다.
+          <strong>5대 핵심 영역(사람, 지구 환경, 번영, 평화, 파트너십)</strong>을 중심으로 17개 목표와 169개 세부 목표로 구성됩니다.
+        </p>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h4>UN SDGs (국제)</h4>
+            <ul>
+              <li><strong>17개</strong> 목표 · <strong>169개</strong> 세부 목표</li>
+              <li>빈곤 퇴치, 기후 변화 대응, 해양·육상 생태계 보전 등 글로벌 과제</li>
+            </ul>
+          </div>
+          <div class="compare-box accent">
+            <h4>K-SDGs (한국형 지속가능발전목표)</h4>
+            <ul>
+              <li><strong>17개</strong> 목표 · <strong>119개</strong> 세부 목표 · <strong>236개</strong> 지표</li>
+              <li>제4차 지속 가능 발전 기본 계획을 바탕으로 우리나라 실정에 맞게 수립</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>SDGs 17개 목표 &amp; 인공지능 활용 사례 탐색기</h3>
+          <span class="muted">목표를 클릭해 AI 활용 사례를 확인하세요</span>
+        </div>
+        <div id="sdg-grid" class="sdg-grid" role="list"></div>
+        <div id="sdg-detail" class="sdg-detail-box" aria-live="polite">
+          <div class="sdg-detail-badge" id="sdg-detail-badge">14</div>
+          <div class="sdg-detail-body">
+            <h4 id="sdg-detail-title">목표를 선택해 보세요</h4>
+            <p id="sdg-detail-desc"></p>
+            <div class="sdg-ai-case">
+              <strong>AI 활용 사례:</strong>
+              <span id="sdg-detail-ai"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>02. 인공지능으로 문제를 해결하는 5단계 과정</h3>
+          <span class="pill">pp. 174–175</span>
+        </div>
+        <div id="process-steps" class="process-steps"></div>
+        <div id="process-detail" class="process-detail-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>03. 함께 해결하기 — AI 문제 정의 워크시트</h3>
+          <span class="pill">pp. 176–177</span>
+        </div>
+        <p class="muted">선택한 SDG와 관련된 사회 문제를 찾고, 인공지능으로 해결할 수 있는 질문을 정의해 보세요.</p>
+        <div class="form-grid three-col">
+          <label class="form-field">
+            <span>선택한 SDG 번호/주제</span>
+            <select id="ws-sdg"></select>
+          </label>
+          <label class="form-field">
+            <span>발견한 사회·환경 문제</span>
+            <input type="text" id="ws-problem" placeholder="예: 해양 쓰레기로 인한 바다 생물 피해" />
+          </label>
+          <label class="form-field">
+            <span>기존 AI 사례 참고 (예: Tombot Jennie)</span>
+            <input type="text" id="ws-ref" placeholder="예: 수중 드론 영상 인식 모델" />
+          </label>
+        </div>
+        <label class="form-field">
+          <span>문제 정의 문장: &ldquo;어떻게 하면 ~을(를) 할 수 있을까?&rdquo;</span>
+          <input type="text" id="ws-statement" placeholder="예: 어떻게 하면 인공지능 영상 인식으로 해안가 플라스틱 쓰레기를 자동 분류·수거할 수 있을까?" />
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>1-1 성취도 확인 퀴즈</h3>
+          <span class="status-tag" id="quiz1-score">미완료</span>
+        </div>
+        <div id="quiz1-container" class="quiz-list"></div>
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-check-quiz1">정답 확인하기</button>
+          <button type="button" class="btn btn-primary" data-next-tab="unit2">1-2 펭귄 프로젝트 실습하기 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 1-2 AI 프로젝트 수행 과정 ==================== -->
+    <section id="tab-unit2" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>모둠 프로젝트 개요: 남극 펭귄 종 분류 모델 개발</h3>
+          <span class="pill">SDG 14 해양 생태계 보전 · pp. 178–187</span>
+        </div>
+        <p>
+          남극 파머 군도의 세 펭귄 종(<strong>아델리 Adelie</strong>, <strong>턱끈 Chinstrap</strong>, <strong>젠투 Gentoo</strong>)의 신체 측정 데이터(<code>penguins_size.csv</code>)를 활용해
+          펭귄의 종을 자동으로 분류하는 기계학습 모델을 직접 만들고 평가해 봅니다.
+        </p>
+        <div class="roles-grid" id="roles-grid"></div>
+      </div>
+
+      <!-- Lab Step 1 & 2: 데이터 수집 및 전처리 -->
+      <div class="card">
+        <div class="card-header">
+          <h3>실습 ① 데이터 수집 및 전처리 체험</h3>
+          <span class="pill">pp. 181–183</span>
+        </div>
+        <p class="muted">
+          원본 데이터에는 결측치(<code>NA</code>)와 이상치(<code>.</code>), 문자열 범주형 데이터가 포함되어 있습니다. 아래 전처리 버튼을 순서대로 눌러 데이터가 어떻게 변하는지 확인하세요.
+        </p>
+        <div class="prep-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="prep-dropna" />
+            <span>1. 결측치 제거 <code>dropna()</code></span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="prep-outlier" />
+            <span>2. 이상치 제거 <code>drop()</code></span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="prep-encode" />
+            <span>3. 범주형 인코딩 <code>map()</code></span>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-prep">원본으로 되돌리기</button>
+        </div>
+
+        <div class="data-stats-bar" id="data-stats-bar"></div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="penguin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>species (종)</th>
+                <th>island (서식지)</th>
+                <th>bill_length (mm)</th>
+                <th>bill_depth (mm)</th>
+                <th>flipper_length (mm)</th>
+                <th>body_mass (g)</th>
+                <th>sex (성별)</th>
+              </tr>
+            </thead>
+            <tbody id="penguin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lab Step 3: 탐색적 시각화 -->
+      <div class="card">
+        <div class="card-header">
+          <h3>실습 ② 탐색적 데이터 시각화 (산점도 &amp; 상관계수)</h3>
+          <span class="pill">p. 184</span>
+        </div>
+        <div class="viz-grid">
+          <div class="viz-panel">
+            <div class="viz-controls">
+              <label>
+                X축 특성
+                <select id="viz-x"></select>
+              </label>
+              <label>
+                Y축 특성
+                <select id="viz-y"></select>
+              </label>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="scatter-canvas" width="520" height="340"></canvas>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="dot adelie"></i>Adelie (아델리)</span>
+              <span class="legend-item"><i class="dot chinstrap"></i>Chinstrap (턱끈)</span>
+              <span class="legend-item"><i class="dot gentoo"></i>Gentoo (젠투)</span>
+            </div>
+          </div>
+          <div class="viz-panel">
+            <h4>특성 간 상관계수 히트맵 (<code>df.corr()</code>)</h4>
+            <p class="muted small">1에 가까울수록 양의 상관관계, 0에 가까울수록 관계가 약함을 뜻합니다.</p>
+            <div id="corr-heatmap" class="corr-heatmap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab Step 4 & 5: 모델 학습, 성능 평가 및 표준화 실험 -->
+      <div class="card">
+        <div class="card-header">
+          <h3>실습 ③ 모델 학습 · 성능 평가 &amp; 표준화 실험 (스스로 해결하기)</h3>
+          <span class="pill">pp. 185–188</span>
+        </div>
+        <p class="muted">
+          학습 데이터(80%)와 테스트 데이터(20%)로 나눈 뒤 알고리즘을 선택해 실행해 보세요. <strong>데이터 표준화(<code>StandardScaler</code>)</strong>를 켜고 끄며 <strong>k-NN</strong>과 <strong>로지스틱 회귀</strong>의 정확도 차이를 비교해 볼 수 있습니다.
+        </p>
+
+        <div class="ml-controls">
+          <div class="control-group">
+            <span class="control-label">알고리즘 선택</span>
+            <div class="radio-row">
+              <label class="radio-card">
+                <input type="radio" name="ml-algo" value="knn" checked />
+                <span><strong>k-NN 분류기</strong><small>거리 기반 (KNeighborsClassifier)</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="ml-algo" value="logreg" />
+                <span><strong>로지스틱 회귀</strong><small>선형 확률 모델 (LogisticRegression)</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group" id="knn-k-group">
+            <span class="control-label">이웃 수 <code>n_neighbors</code>: <strong id="knn-k-val">3</strong></span>
+            <input type="range" id="knn-k" min="1" max="9" step="2" value="3" />
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">전처리 옵션 (p. 188 스스로 해결하기)</span>
+            <label class="toggle-chip highlight-chip">
+              <input type="checkbox" id="ml-scaler" />
+              <span><code>StandardScaler</code> 표준화 적용</span>
+            </label>
+          </div>
+
+          <div class="control-group align-end">
+            <button type="button" class="btn btn-primary" id="btn-run-ml">모델 학습 및 평가 실행</button>
+          </div>
+        </div>
+
+        <div class="ml-results-grid">
+          <div class="metric-card">
+            <span class="metric-label">테스트 정확도 (<code>accuracy_score</code>)</span>
+            <strong class="metric-value" id="ml-accuracy">-</strong>
+            <p class="metric-note" id="ml-note">버튼을 눌러 모델을 실행해 주세요.</p>
+          </div>
+          <div class="cm-card">
+            <h4>혼동 행렬 (<code>confusion_matrix</code>)</h4>
+            <div id="confusion-matrix" class="cm-wrap"></div>
+          </div>
+        </div>
+
+        <div class="insight-box" id="ml-insight">
+          <strong>핵심 포인트:</strong> 몸무게(<code>body_mass_g</code>, 2700~6300g)는 부리 깊이(13~21mm)보다 수치 단위가 훨씬 큽니다. 거리 기반 모델인 <strong>k-NN</strong>은 표준화 전에는 몸무게 값에 크게 좌우되지만, <code>StandardScaler</code>로 표준화하면 모든 특성이 같은 스케일로 반영되어 정확도가 크게 향상됩니다.
+        </div>
+      </div>
+
+      <!-- Python Code Snippets -->
+      <div class="card">
+        <div class="card-header">
+          <h3>교과서 파이썬(scikit-learn) 코드 보기</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-code">코드 복사</button>
+        </div>
+        <div class="code-tabs">
+          <button type="button" class="code-tab active" data-code="prep">1. 전처리</button>
+          <button type="button" class="code-tab" data-code="viz">2. 시각화</button>
+          <button type="button" class="code-tab" data-code="train">3. 모델 학습·평가</button>
+          <button type="button" class="code-tab" data-code="scaler">4. 표준화 적용 (p.188)</button>
+        </div>
+        <pre class="code-block"><code id="code-display"></code></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>1-2 성취도 확인 퀴즈</h3>
+          <span class="status-tag" id="quiz2-score">미완료</span>
+        </div>
+        <div id="quiz2-container" class="quiz-list"></div>
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-check-quiz2">정답 확인하기</button>
+          <button type="button" class="btn btn-primary" data-next-tab="summary">프로젝트 정리 · 평가로 이동 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 프로젝트 정리 및 평가 ==================== -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>프로젝트 단계별 자기·모둠 평가</h3>
+          <span class="pill">p. 189</span>
+        </div>
+        <p class="muted">각 프로젝트 단계를 수행하며 스스로 평가하는 별점을 선택해 주세요.</p>
+        <div id="rubric-list" class="rubric-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>단계별 성찰 일지 &amp; 기대 효과</h3>
+          <span class="status-tag" id="status-summary">작성 중</span>
+        </div>
+        <div class="table-wrap">
+          <table class="reflection-table">
+            <thead>
+              <tr>
+                <th>단계</th>
+                <th>내가 한 일</th>
+                <th>배운 점이나 느낀 점</th>
+              </tr>
+            </thead>
+            <tbody id="reflection-tbody"></tbody>
+          </table>
+        </div>
+        <label class="form-field mt-16">
+          <span>모둠 토의: 이 인공지능 프로젝트가 사회·생태계에 가져올 기대 효과는 무엇인가요?</span>
+          <textarea id="summary-impact" rows="3" placeholder="예: 남극 펭귄 개체 수 변화를 빠르게 모니터링해 해양 생태계 보전 정책 수립에 도움을 줄 수 있다."></textarea>
+        </label>
+        <div class="card-footer-actions">
+          <button type="button" class="btn btn-primary" id="btn-print-summary">학습 결과 리포트 인쇄 / PDF 저장</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>고등학교 『인공지능 기초』(씨마스) IV-1. 지속 가능 발전 문제 해결 단원 오프라인 학습 웹앱</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
